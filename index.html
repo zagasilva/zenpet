@@ -47,7 +47,7 @@ a{color:var(--petrol);text-underline-offset:.2em;text-decoration-thickness:1.5px
 ::selection{background:var(--saffron);color:var(--petrol)}
 html{scrollbar-color:var(--petrol-2) var(--plaster);accent-color:var(--teal)}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.005em;color:var(--petrol)}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .pad{padding-top:104px;padding-bottom:104px}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
@@ -423,7 +423,8 @@ html{scroll-behavior:auto}
         { "@type": "Question", "name": "Como funcionam as visitas ao domicílio?", "acceptedAnswer": { "@type": "Answer", "text": "Combina connosco o dia e a hora, e a equipa desloca-se a sua casa com o equipamento necessário para consultas, vacinação e acompanhamento." } },
         { "@type": "Question", "name": "Que áreas cobrem nos domicílios?", "acceptedAnswer": { "@type": "Answer", "text": "Penafiel, Paredes, Lousada, Paços de Ferreira e Marco de Canaveses. Contacte-nos para confirmar a sua zona." } },
         { "@type": "Question", "name": "Atendem animais exóticos?", "acceptedAnswer": { "@type": "Answer", "text": "Contacte-nos previamente para confirmarmos se podemos ajudar o seu animal ou encaminhá-lo para o colega certo." } },
-        { "@type": "Question", "name": "Quais os meios de pagamento?", "acceptedAnswer": { "@type": "Answer", "text": "Aceitamos numerário, multibanco e MB Way." } }
+        { "@type": "Question", "name": "Quais os meios de pagamento?", "acceptedAnswer": { "@type": "Answer", "text": "Aceitamos numerário, multibanco e MB Way." } },
+        { "@type": "Question", "name": "Vão mudar de instalações?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Vamos mudar-nos em breve para instalações muito maiores, praticamente no mesmo sítio. Até anunciarmos a nova morada, continuamos a atender na Rua de Covas 411H, em Penafiel." } }
       ]
     }
   ]
@@ -434,7 +435,7 @@ html{scroll-behavior:auto}
 
 <header>
   <div class="nav">
-    <a class="brand" href="#topo"><img src="assets/img/logo.png" alt="Zen Pet"><span>Zen Pet</span></a>
+    <a class="brand" href="#topo"><img src="assets/img/logo.png" alt="Zen Pet" width="256" height="256"><span>Zen Pet</span></a>
     <nav id="menu">
       <a href="#servicos">Serviços</a>
       <a href="#domicilios">Domicílios</a>
@@ -465,7 +466,7 @@ html{scroll-behavior:auto}
     </div>
   </div>
   <div class="hero-art">
-    <div class="disc"><img src="assets/img/hero.jpg" alt="Receção da Zen Pet, com um quadro pintado à mão dos animais da clínica" fetchpriority="high"></div>
+    <div class="disc"><img src="assets/img/hero.jpg" alt="Receção da Zen Pet, com um quadro pintado à mão dos animais da clínica" fetchpriority="high" width="1000" height="1150"></div>
     <svg class="enso" viewBox="0 0 400 400" aria-hidden="true">
       <defs><filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
       <path filter="url(#brush)" pathLength="1" stroke-width="11" d="M319.6 57.5 A186 186 0 1 1 238.7 18.1"/>
@@ -473,7 +474,7 @@ html{scroll-behavior:auto}
     </svg>
     <div class="seal" aria-hidden="true">
       <svg viewBox="0 0 160 160"><defs><path id="ring" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><text><textPath href="#ring" textLength="362" lengthAdjust="spacing">Clínica · Domicílio · Penafiel ·</textPath></text></svg>
-      <img src="assets/img/logo.png" alt="">
+      <img src="assets/img/logo.png" alt="" width="256" height="256">
     </div>
     <div class="tag"><strong><i class="bi bi-house-heart" aria-hidden="true"></i>Domicílios</strong>Vamos até si em Penafiel, Paredes, Lousada, Paços de Ferreira e Marco de Canaveses</div>
   </div>
@@ -524,7 +525,7 @@ html{scroll-behavior:auto}
 <section class="dom" id="domicilios">
   <div class="wrap pad">
     <div class="dom-grid">
-      <div class="arch"><img src="assets/img/domicilio.jpg" alt="Auxiliar veterinário da Zen Pet com dois cães durante uma visita ao domicílio" loading="lazy"></div>
+      <div class="arch"><img src="assets/img/domicilio.jpg" alt="Auxiliar veterinário da Zen Pet com dois cães durante uma visita ao domicílio" loading="lazy" width="1000" height="750"></div>
       <div>
         <h2 class="h2">Veterinário ao domicílio</h2>
         <p class="big">Sem transportadora, sem viagem, sem sala de espera.</p>
@@ -556,14 +557,14 @@ html{scroll-behavior:auto}
       <span class="swipe" aria-hidden="true">Deslize <i class="bi bi-arrow-right"></i></span>
     </div>
     <div class="team-grid">
-      <div class="member"><div class="photo"><img src="assets/img/team/estefania-soares.jpg" alt="Dra. Estefânia Soares" loading="lazy"></div><strong>Dra. Estefânia Soares</strong><em>Diretora clínica · Médica veterinária</em></div>
-      <div class="member"><div class="photo"><img src="assets/img/team/sofia-almeida.jpg" alt="Dra. Sofia Almeida" loading="lazy"></div><strong>Dra. Sofia Almeida</strong><em>Médica veterinária</em></div>
-      <div class="member"><div class="photo"><img src="assets/img/team/beatriz-pinto.jpg" alt="Dra. Beatriz Pinto" loading="lazy"></div><strong>Dra. Beatriz Pinto</strong><em>Médica veterinária</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/estefania-soares.jpg" alt="Dra. Estefânia Soares" loading="lazy" width="600" height="600"></div><strong>Dra. Estefânia Soares</strong><em>Diretora clínica · Médica veterinária</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/sofia-almeida.jpg" alt="Dra. Sofia Almeida" loading="lazy" width="600" height="600"></div><strong>Dra. Sofia Almeida</strong><em>Médica veterinária</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/beatriz-pinto.jpg" alt="Dra. Beatriz Pinto" loading="lazy" width="600" height="600"></div><strong>Dra. Beatriz Pinto</strong><em>Médica veterinária</em></div>
       <!-- Armindo retirado temporariamente (vai voltar). Para repor, basta tirar este comentário à volta da linha abaixo:
-      <div class="member"><div class="photo"><img src="assets/img/team/armindo-silva.jpg" alt="Enf. Armindo Silva" loading="lazy"></div><strong>Enf. Armindo Silva</strong><em>Enfermeiro veterinário</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/armindo-silva.jpg" alt="Enf. Armindo Silva" loading="lazy" width="600" height="600"></div><strong>Enf. Armindo Silva</strong><em>Enfermeiro veterinário</em></div>
       -->
-      <div class="member"><div class="photo"><img src="assets/img/team/liliana-ribeiro.jpg" alt="Liliana Ribeiro" loading="lazy"></div><strong>Liliana Ribeiro</strong><em>Auxiliar veterinária</em></div>
-      <div class="member"><div class="photo"><img src="assets/img/team/pedro-lourenco.jpg" alt="Pedro Lourenço" loading="lazy"></div><strong>Pedro Lourenço</strong><em>Auxiliar veterinário</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/liliana-ribeiro.jpg" alt="Liliana Ribeiro" loading="lazy" width="600" height="600"></div><strong>Liliana Ribeiro</strong><em>Auxiliar veterinária</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/pedro-lourenco.jpg" alt="Pedro Lourenço" loading="lazy" width="600" height="600"></div><strong>Pedro Lourenço</strong><em>Auxiliar veterinário</em></div>
     </div>
   </div>
 </section>
@@ -576,7 +577,7 @@ html{scroll-behavior:auto}
         <p class="lede">O Fú e a nova mascote, Rafinha, estão por perto para receber quem chega. O Yang fica para sempre na nossa memória.</p>
       </div>
       <div class="pet">
-        <div class="photo"><img src="assets/img/pets/fu.jpg" alt="Fú, gato residente da Zen Pet" loading="lazy"></div>
+        <div class="photo"><img src="assets/img/pets/fu.jpg" alt="Fú, gato residente da Zen Pet" loading="lazy" width="900" height="675"></div>
         <h3>Fú</h3>
         <p>O anfitrião. Mas se não tiverem cuidado, correm o risco de ficar hipnotizados pelos seus olhos azuis. Gosta de comer e de roubar comida.</p>
       </div>
@@ -586,7 +587,7 @@ html{scroll-behavior:auto}
         <p>A mais recente mascote da clínica. As apresentações completas vêm em breve!</p>
       </div>
       <div class="pet memorial">
-        <div class="photo"><img src="assets/img/pets/yang.jpg" alt="Yang, gato que viveu na Zen Pet, deitado numa cadeira" loading="lazy"></div>
+        <div class="photo"><img src="assets/img/pets/yang.jpg" alt="Yang, gato que viveu na Zen Pet, deitado numa cadeira" loading="lazy" width="900" height="675"></div>
         <h3>Yang <span class="in-memoriam">Em memória</span></h3>
         <p>Mestre da fuga e do roubo de comida. Adorava mimos na barriga e saltar para o colo.</p>
       </div>
@@ -644,6 +645,7 @@ html{scroll-behavior:auto}
         <details><summary>Que áreas cobrem nos domicílios?</summary><p>Penafiel, Paredes, Lousada, Paços de Ferreira e Marco de Canaveses. Contacte-nos para confirmar a sua zona.</p></details>
         <details><summary>Atendem animais exóticos?</summary><p>Contacte-nos previamente para confirmarmos se podemos ajudar o seu animal ou encaminhá-lo para o colega certo.</p></details>
         <details><summary>Quais os meios de pagamento?</summary><p>Aceitamos numerário, multibanco e MB Way.</p></details>
+        <details><summary>Vão mudar de instalações?</summary><p>Sim. Vamos mudar-nos em breve para instalações muito maiores, praticamente no mesmo sítio. Até anunciarmos a nova morada, continuamos a atender na Rua de Covas 411H, em Penafiel.</p></details>
       </div>
     </div>
   </div>
@@ -688,7 +690,7 @@ html{scroll-behavior:auto}
 
 <footer class="site">
   <div class="wrap">
-    <img src="assets/img/logo.png" alt="">
+    <img src="assets/img/logo.png" alt="" width="256" height="256">
     <span>© 2026 Zen Pet — Clínica Veterinária, Penafiel</span>
     <div class="social">
       <a href="https://www.instagram.com/zen__pet/" target="_blank" rel="noreferrer" aria-label="Zen Pet no Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
