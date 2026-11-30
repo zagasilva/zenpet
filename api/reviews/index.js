@@ -38,7 +38,7 @@ function shuffle(a) {
   return a;
 }
 
-module.exports = async function (context) {
+module.exports = async function (context, req) {
   const send = (status, body) => {
     context.res = {
       status,
@@ -55,7 +55,7 @@ module.exports = async function (context) {
     if (!placeId) return send(502, { error: 'place not found' });
 
     const r = await fetch(
-      'https://places.googleapis.com/v1/places/' + encodeURIComponent(placeId) + '?languageCode=' + LANG,
+      'https://places.googleapis.com/v1/places/' + encodeURIComponent(placeId) + (req && req.query && req.query.lang === 'none' ? '' : '?languageCode=' + LANG),
       {
         headers: {
           'X-Goog-Api-Key': key,
@@ -91,6 +91,7 @@ module.exports = async function (context) {
       rating: p.rating || null,
       count: p.userRatingCount || null,
       mapsUri: p.googleMapsUri || null,
+      returned: (p.reviews || []).length,
       reviews
     });
   } catch (e) {
