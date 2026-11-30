@@ -1,0 +1,7 @@
+{
+  "name": "zenpet-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Azure Static Web Apps managed functions for zenpet.pt",
+  "engines": { "node": ">=18" }
+}

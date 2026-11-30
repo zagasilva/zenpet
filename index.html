@@ -216,6 +216,16 @@ header.menu-open .menu-btn span::after{top:0;transform:rotate(-45deg)}
 .review p{margin:0;font-size:15.5px;line-height:1.62;color:var(--ink);flex:1}
 .review footer{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--petrol);padding-top:16px;border-top:1px solid var(--line)}
 .review .avatar{width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--petrol);font-family:var(--display);font-size:16px;display:grid;place-items:center}
+.review .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.review footer .who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.review footer .who a{color:inherit;text-decoration:none}
+.review footer .who a:hover{text-decoration:underline}
+.review footer small{font-weight:400;font-size:13.5px;color:var(--muted)}
+.review footer small a{color:var(--muted)}
+.reviews-note[hidden]{display:none}
+.reviews-note{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+.reviews-note a{font-weight:700}
+.gmaps-attr{font-family:Roboto,Arial,sans-serif;font-weight:400;font-size:13px;color:#5E5E5E;white-space:nowrap}
 
 /* Instagram band */
 .insta{background:var(--saffron);background-image:var(--grain);border-radius:var(--r-lg);padding:44px 48px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden}
@@ -601,7 +611,7 @@ html{scroll-behavior:auto}
       <div>
         <h2 class="h2">O que dizem os clientes</h2>
       </div>
-      <div class="score"><b>5,0</b><div><div class="stars" role="img" aria-label="5 estrelas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div><span>Avaliação média no Google</span></div></div>
+      <div class="score"><b data-rating>5,0</b><div><div class="stars" role="img" aria-label="5 estrelas"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div><span data-rating-label>Avaliação média no Google</span></div></div>
     </div>
     <div class="reviews-grid">
       <figure class="review" style="margin:0">
@@ -617,6 +627,7 @@ html{scroll-behavior:auto}
         <footer><span class="avatar" aria-hidden="true">R</span>Rachel Z.</footer>
       </figure>
     </div>
+    <p class="reviews-note" data-reviews-note hidden><span>Três reviews de 5 estrelas escolhidas ao acaso entre as que o Google mostra primeiro. <a data-reviews-all href="https://maps.google.com/?cid=7973377816046213085" target="_blank" rel="noopener">Ver todas no Google Maps</a></span><span class="gmaps-attr" translate="no">Google Maps</span></p>
   </div>
 </section>
 
@@ -746,6 +757,46 @@ html{scroll-behavior:auto}
     var row=document.querySelector('.day[data-day="'+day+'"]');
     if(row)row.classList.add('today');
   }catch(e){}
+})();
+/* Google reviews: three random five-star reviews via /api/reviews (the key stays
+   on the server). The hand-picked reviews in the HTML stay if anything fails. */
+(function(){
+  var sec=document.getElementById('testemunhos');
+  if(!sec||!window.fetch||!('IntersectionObserver' in window))return;
+  var grid=sec.querySelector('.reviews-grid'),note=sec.querySelector('[data-reviews-note]');
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+  function link(href,text){var a=el('a',null,text);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+  function load(){
+    fetch('/api/reviews',{headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d||!d.reviews||d.reviews.length<3)return;
+      var frag=document.createDocumentFragment();
+      d.reviews.forEach(function(v){
+        var fig=el('figure','review');fig.style.margin='0';
+        var p=el('p',null,'\u201C'+v.text.trim()+'\u201D');if(v.lang)p.lang=v.lang;fig.appendChild(p);
+        var f=el('footer'),av=el('span','avatar');av.setAttribute('aria-hidden','true');
+        if(v.photo){var img=el('img');img.src=v.photo;img.alt='';img.width=36;img.height=36;img.loading='lazy';img.referrerPolicy='no-referrer';av.appendChild(img);}
+        else av.textContent=(v.author||'?').charAt(0);
+        var who=el('span','who');
+        who.appendChild(v.authorUri?link(v.authorUri,v.author):el('span',null,v.author));
+        var sm=el('small');
+        if(v.when)sm.appendChild(document.createTextNode(v.when+(v.link?' \u00B7 ':'')));
+        if(v.link)sm.appendChild(link(v.link,'ver no Google'));
+        if(sm.childNodes.length)who.appendChild(sm);
+        f.appendChild(av);f.appendChild(who);fig.appendChild(f);frag.appendChild(fig);
+      });
+      grid.textContent='';grid.appendChild(frag);
+      if(d.rating){
+        var b=sec.querySelector('[data-rating]');if(b)b.textContent=d.rating.toFixed(1).replace('.',',');
+        var stars=sec.querySelector('.score .stars');if(stars)stars.setAttribute('aria-label',d.rating.toFixed(1).replace('.',',')+' em 5 estrelas');
+        var lab=sec.querySelector('[data-rating-label]');if(lab&&d.count)lab.textContent='Média de '+d.count+' avaliações no Google';
+      }
+      var all=note.querySelector('[data-reviews-all]');
+      if(d.mapsUri)all.href=d.mapsUri;else all.parentNode.removeChild(all);
+      note.hidden=false;
+    }).catch(function(){});
+  }
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:'600px 0px'});
+  io.observe(sec);
 })();
 </script>
 
