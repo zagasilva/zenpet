@@ -23,11 +23,32 @@
 <meta name="twitter:title" content="Zen Pet — Clínica Veterinária em Penafiel e ao Domicílio">
 <meta name="twitter:description" content="Clínica veterinária em Penafiel e veterinário ao domicílio. Consultas, vacinação, cirurgia, ecografia, raio-X, análises e banhos.">
 <meta name="twitter:image" content="https://www.zenpet.pt/assets/img/og-zenpet.jpg">
-<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+/* Icons: only the Bootstrap Icons the page uses, inlined as SVG masks */
+.bi::before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.125em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.bi-arrow-right{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8'/%3E%3C/svg%3E")}
+.bi-bug{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.355.522a.5.5 0 0 1 .623.333l.291.956A5 5 0 0 1 8 1c1.007 0 1.946.298 2.731.811l.29-.956a.5.5 0 1 1 .957.29l-.41 1.352A5 5 0 0 1 13 6h.5a.5.5 0 0 0 .5-.5V5a.5.5 0 0 1 1 0v.5A1.5 1.5 0 0 1 13.5 7H13v1h1.5a.5.5 0 0 1 0 1H13v1h.5a1.5 1.5 0 0 1 1.5 1.5v.5a.5.5 0 1 1-1 0v-.5a.5.5 0 0 0-.5-.5H13a5 5 0 0 1-10 0h-.5a.5.5 0 0 0-.5.5v.5a.5.5 0 1 1-1 0v-.5A1.5 1.5 0 0 1 2.5 10H3V9H1.5a.5.5 0 0 1 0-1H3V7h-.5A1.5 1.5 0 0 1 1 5.5V5a.5.5 0 0 1 1 0v.5a.5.5 0 0 0 .5.5H3c0-1.364.547-2.601 1.432-3.503l-.41-1.352a.5.5 0 0 1 .333-.623M4 7v4a4 4 0 0 0 3.5 3.97V7zm4.5 0v7.97A4 4 0 0 0 12 11V7zM12 6a4 4 0 0 0-1.334-2.982A3.98 3.98 0 0 0 8 2a3.98 3.98 0 0 0-2.667 1.018A4 4 0 0 0 4 6z'/%3E%3C/svg%3E")}
+.bi-clock{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z'/%3E%3Cpath d='M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0'/%3E%3C/svg%3E")}
+.bi-droplet{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.21.8C7.69.295 8 0 8 0q.164.544.371 1.038c.812 1.946 2.073 3.35 3.197 4.6C12.878 7.096 14 8.345 14 10a6 6 0 0 1-12 0C2 6.668 5.58 2.517 7.21.8m.413 1.021A31 31 0 0 0 5.794 3.99c-.726.95-1.436 2.008-1.96 3.07C3.304 8.133 3 9.138 3 10a5 5 0 0 0 10 0c0-1.201-.796-2.157-2.181-3.7l-.03-.032C9.75 5.11 8.5 3.72 7.623 1.82z'/%3E%3Cpath fill-rule='evenodd' d='M4.553 7.776c.82-1.641 1.717-2.753 2.093-3.13l.708.708c-.29.29-1.128 1.311-1.907 2.87z'/%3E%3C/svg%3E")}
+.bi-facebook{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951'/%3E%3C/svg%3E")}
+.bi-geo-alt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10'/%3E%3Cpath d='M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6'/%3E%3C/svg%3E")}
+.bi-heart-pulse{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053.918 3.995.78 5.323 1.508 7H.43c-2.128-5.697 4.165-8.83 7.394-5.857q.09.083.176.171a3 3 0 0 1 .176-.17c3.23-2.974 9.522.159 7.394 5.856h-1.078c.728-1.677.59-3.005.108-3.947C13.486.878 10.4.28 8.717 2.01zM2.212 10h1.315C4.593 11.183 6.05 12.458 8 13.795c1.949-1.337 3.407-2.612 4.473-3.795h1.315c-1.265 1.566-3.14 3.25-5.788 5-2.648-1.75-4.523-3.434-5.788-5'/%3E%3Cpath d='M10.464 3.314a.5.5 0 0 0-.945.049L7.921 8.956 6.464 5.314a.5.5 0 0 0-.88-.091L3.732 8H.5a.5.5 0 0 0 0 1H4a.5.5 0 0 0 .416-.223l1.473-2.209 1.647 4.118a.5.5 0 0 0 .945-.049l1.598-5.593 1.457 3.642A.5.5 0 0 0 12 9h3.5a.5.5 0 0 0 0-1h-3.162z'/%3E%3C/svg%3E")}
+.bi-house-heart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 6.982C9.664 5.309 13.825 8.236 8 12 2.175 8.236 6.336 5.309 8 6.982'/%3E%3Cpath d='M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.707L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.646a.5.5 0 0 0 .708-.707L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z'/%3E%3C/svg%3E")}
+.bi-instagram{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334'/%3E%3C/svg%3E")}
+.bi-lungs{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.5 1.5a.5.5 0 1 0-1 0v5.243L7 7.1V4.72C7 3.77 6.23 3 5.28 3c-.524 0-1.023.27-1.443.592-.431.332-.847.773-1.216 1.229-.736.908-1.347 1.946-1.58 2.48-.176.405-.393 1.16-.556 2.011-.165.857-.283 1.857-.241 2.759.04.867.233 1.79.838 2.33.67.6 1.622.556 2.741-.004l1.795-.897A2.5 2.5 0 0 0 7 11.264V10.5a.5.5 0 0 0-1 0v.764a1.5 1.5 0 0 1-.83 1.342l-1.794.897c-.978.489-1.415.343-1.628.152-.28-.25-.467-.801-.505-1.63-.037-.795.068-1.71.224-2.525.157-.82.357-1.491.491-1.8.19-.438.75-1.4 1.44-2.25.342-.422.703-.799 1.049-1.065.358-.276.639-.385.833-.385a.72.72 0 0 1 .72.72v3.094l-1.79 1.28a.5.5 0 0 0 .58.813L8 7.614l3.21 2.293a.5.5 0 1 0 .58-.814L10 7.814V4.72a.72.72 0 0 1 .72-.72c.194 0 .475.11.833.385.346.266.706.643 1.05 1.066.688.85 1.248 1.811 1.439 2.249.134.309.334.98.491 1.8.156.814.26 1.73.224 2.525-.038.829-.224 1.38-.505 1.63-.213.19-.65.337-1.628-.152l-1.795-.897A1.5 1.5 0 0 1 10 11.264V10.5a.5.5 0 0 0-1 0v.764a2.5 2.5 0 0 0 1.382 2.236l1.795.897c1.12.56 2.07.603 2.741.004.605-.54.798-1.463.838-2.33.042-.902-.076-1.902-.24-2.759-.164-.852-.38-1.606-.558-2.012-.232-.533-.843-1.571-1.579-2.479-.37-.456-.785-.897-1.216-1.229C11.743 3.27 11.244 3 10.72 3 9.77 3 9 3.77 9 4.72V7.1l-.5-.357z'/%3E%3C/svg%3E")}
+.bi-scissors{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5c-.614-.884-.074-1.962.858-2.5L8 7.226 11.642 1c.932.538 1.472 1.616.858 2.5L8.81 8.61l1.556 2.661a2.5 2.5 0 1 1-.794.637L8 9.73l-1.572 2.177a2.5 2.5 0 1 1-.794-.637L7.19 8.61zm2.5 10a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0m7 0a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0'/%3E%3C/svg%3E")}
+.bi-shield-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56'/%3E%3Cpath d='M8 4.5a.5.5 0 0 1 .5.5v1.5H10a.5.5 0 0 1 0 1H8.5V9a.5.5 0 0 1-1 0V7.5H6a.5.5 0 0 1 0-1h1.5V5a.5.5 0 0 1 .5-.5'/%3E%3C/svg%3E")}
+.bi-soundwave{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.5 2a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-1 0v-11a.5.5 0 0 1 .5-.5m-2 2a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5m4 0a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5m-6 1.5A.5.5 0 0 1 5 6v4a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m8 0a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m-10 1A.5.5 0 0 1 3 7v2a.5.5 0 0 1-1 0V7a.5.5 0 0 1 .5-.5m12 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0V7a.5.5 0 0 1 .5-.5'/%3E%3C/svg%3E")}
+.bi-star-fill{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z'/%3E%3C/svg%3E")}
+.bi-stars{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z'/%3E%3C/svg%3E")}
+.bi-telephone-fill{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z'/%3E%3C/svg%3E")}
+.bi-whatsapp{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232'/%3E%3C/svg%3E")}
+
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--petrol);color:var(--paper);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px;color:var(--paper)}
 /* Ensō & reboco — warm limewash walls, the petrol of the logo, the saffron of the reception's cat bust */
 :root{
   --plaster:#f1e8dd;--plaster-2:#e7dac9;--paper:#fbf7f1;
@@ -50,6 +71,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.00
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .pad{padding-top:104px;padding-bottom:104px}
+main:focus{outline:none}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
 
 /* Buttons */
@@ -433,9 +455,10 @@ html{scroll-behavior:auto}
 </head>
 <body>
 
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 <header>
   <div class="nav">
-    <a class="brand" href="#topo"><img src="assets/img/logo.png" alt="Zen Pet" width="256" height="256"><span>Zen Pet</span></a>
+    <a class="brand" href="#topo"><img src="assets/img/logo-128.webp" alt="Zen Pet" width="256" height="256"><span>Zen Pet</span></a>
     <nav id="menu">
       <a href="#servicos">Serviços</a>
       <a href="#domicilios">Domicílios</a>
@@ -448,7 +471,7 @@ html{scroll-behavior:auto}
   </div>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 
 <section class="hero" id="topo">
   <div>
@@ -466,7 +489,7 @@ html{scroll-behavior:auto}
     </div>
   </div>
   <div class="hero-art">
-    <div class="disc"><img src="assets/img/hero.jpg" alt="Receção da Zen Pet, com um quadro pintado à mão dos animais da clínica" fetchpriority="high" width="1000" height="1150"></div>
+    <div class="disc"><img src="assets/img/hero.webp" alt="Receção da Zen Pet, com um quadro pintado à mão dos animais da clínica" fetchpriority="high" width="1000" height="1150"></div>
     <svg class="enso" viewBox="0 0 400 400" aria-hidden="true">
       <defs><filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
       <path filter="url(#brush)" pathLength="1" stroke-width="11" d="M319.6 57.5 A186 186 0 1 1 238.7 18.1"/>
@@ -474,7 +497,7 @@ html{scroll-behavior:auto}
     </svg>
     <div class="seal" aria-hidden="true">
       <svg viewBox="0 0 160 160"><defs><path id="ring" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><text><textPath href="#ring" textLength="362" lengthAdjust="spacing">Clínica · Domicílio · Penafiel ·</textPath></text></svg>
-      <img src="assets/img/logo.png" alt="" width="256" height="256">
+      <img src="assets/img/logo-128.webp" alt="" width="256" height="256">
     </div>
     <div class="tag"><strong><i class="bi bi-house-heart" aria-hidden="true"></i>Domicílios</strong>Vamos até si em Penafiel, Paredes, Lousada, Paços de Ferreira e Marco de Canaveses</div>
   </div>
@@ -525,7 +548,7 @@ html{scroll-behavior:auto}
 <section class="dom" id="domicilios">
   <div class="wrap pad">
     <div class="dom-grid">
-      <div class="arch"><img src="assets/img/domicilio.jpg" alt="Auxiliar veterinário da Zen Pet com dois cães durante uma visita ao domicílio" loading="lazy" width="1000" height="750"></div>
+      <div class="arch"><img src="assets/img/domicilio.webp" alt="Auxiliar veterinário da Zen Pet com dois cães durante uma visita ao domicílio" loading="lazy" width="1000" height="750"></div>
       <div>
         <h2 class="h2">Veterinário ao domicílio</h2>
         <p class="big">Sem transportadora, sem viagem, sem sala de espera.</p>
@@ -557,14 +580,14 @@ html{scroll-behavior:auto}
       <span class="swipe" aria-hidden="true">Deslize <i class="bi bi-arrow-right"></i></span>
     </div>
     <div class="team-grid">
-      <div class="member"><div class="photo"><img src="assets/img/team/estefania-soares.jpg" alt="Dra. Estefânia Soares" loading="lazy" width="600" height="600"></div><strong>Dra. Estefânia Soares</strong><em>Diretora clínica · Médica veterinária</em></div>
-      <div class="member"><div class="photo"><img src="assets/img/team/sofia-almeida.jpg" alt="Dra. Sofia Almeida" loading="lazy" width="600" height="600"></div><strong>Dra. Sofia Almeida</strong><em>Médica veterinária</em></div>
-      <div class="member"><div class="photo"><img src="assets/img/team/beatriz-pinto.jpg" alt="Dra. Beatriz Pinto" loading="lazy" width="600" height="600"></div><strong>Dra. Beatriz Pinto</strong><em>Médica veterinária</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/estefania-soares.webp" alt="Dra. Estefânia Soares" loading="lazy" width="600" height="600"></div><strong>Dra. Estefânia Soares</strong><em>Diretora clínica · Médica veterinária</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/sofia-almeida.webp" alt="Dra. Sofia Almeida" loading="lazy" width="600" height="600"></div><strong>Dra. Sofia Almeida</strong><em>Médica veterinária</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/beatriz-pinto.webp" alt="Dra. Beatriz Pinto" loading="lazy" width="600" height="600"></div><strong>Dra. Beatriz Pinto</strong><em>Médica veterinária</em></div>
       <!-- Armindo retirado temporariamente (vai voltar). Para repor, basta tirar este comentário à volta da linha abaixo:
-      <div class="member"><div class="photo"><img src="assets/img/team/armindo-silva.jpg" alt="Enf. Armindo Silva" loading="lazy" width="600" height="600"></div><strong>Enf. Armindo Silva</strong><em>Enfermeiro veterinário</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/armindo-silva.webp" alt="Enf. Armindo Silva" loading="lazy" width="600" height="600"></div><strong>Enf. Armindo Silva</strong><em>Enfermeiro veterinário</em></div>
       -->
-      <div class="member"><div class="photo"><img src="assets/img/team/liliana-ribeiro.jpg" alt="Liliana Ribeiro" loading="lazy" width="600" height="600"></div><strong>Liliana Ribeiro</strong><em>Auxiliar veterinária</em></div>
-      <div class="member"><div class="photo"><img src="assets/img/team/pedro-lourenco.jpg" alt="Pedro Lourenço" loading="lazy" width="600" height="600"></div><strong>Pedro Lourenço</strong><em>Auxiliar veterinário</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/liliana-ribeiro.webp" alt="Liliana Ribeiro" loading="lazy" width="600" height="600"></div><strong>Liliana Ribeiro</strong><em>Auxiliar veterinária</em></div>
+      <div class="member"><div class="photo"><img src="assets/img/team/pedro-lourenco.webp" alt="Pedro Lourenço" loading="lazy" width="600" height="600"></div><strong>Pedro Lourenço</strong><em>Auxiliar veterinário</em></div>
     </div>
   </div>
 </section>
@@ -577,17 +600,17 @@ html{scroll-behavior:auto}
         <p class="lede">O Fú e a nova mascote, Rafinha, estão por perto para receber quem chega. O Yang fica para sempre na nossa memória.</p>
       </div>
       <div class="pet">
-        <div class="photo"><img src="assets/img/pets/fu.jpg" alt="Fú, gato residente da Zen Pet" loading="lazy" width="900" height="675"></div>
+        <div class="photo"><img src="assets/img/pets/fu.webp" alt="Fú, gato residente da Zen Pet" loading="lazy" width="900" height="675"></div>
         <h3>Fú</h3>
         <p>O anfitrião. Mas se não tiverem cuidado, correm o risco de ficar hipnotizados pelos seus olhos azuis. Gosta de comer e de roubar comida.</p>
       </div>
       <div class="pet">
-        <div class="photo"><img src="assets/img/pets/rafinha.jpg" alt="Rafinha, gata preta e branca, mascote da Zen Pet, ao ombro de uma pessoa da equipa" loading="lazy" width="900" height="900"></div>
+        <div class="photo"><img src="assets/img/pets/rafinha.webp" alt="Rafinha, gata preta e branca, mascote da Zen Pet, ao ombro de uma pessoa da equipa" loading="lazy" width="900" height="900"></div>
         <h3>Rafinha <span class="new-badge">Novidade</span></h3>
         <p>A mais recente mascote da clínica. As apresentações completas vêm em breve!</p>
       </div>
       <div class="pet memorial">
-        <div class="photo"><img src="assets/img/pets/yang.jpg" alt="Yang, gato que viveu na Zen Pet, deitado numa cadeira" loading="lazy" width="900" height="675"></div>
+        <div class="photo"><img src="assets/img/pets/yang.webp" alt="Yang, gato que viveu na Zen Pet, deitado numa cadeira" loading="lazy" width="900" height="675"></div>
         <h3>Yang <span class="in-memoriam">Em memória</span></h3>
         <p>Mestre da fuga e do roubo de comida. Adorava mimos na barriga e saltar para o colo.</p>
       </div>
@@ -690,7 +713,7 @@ html{scroll-behavior:auto}
 
 <footer class="site">
   <div class="wrap">
-    <img src="assets/img/logo.png" alt="" width="256" height="256">
+    <img src="assets/img/logo-128.webp" alt="" width="256" height="256">
     <span>© 2026 Zen Pet — Clínica Veterinária, Penafiel</span>
     <div class="social">
       <a href="https://www.instagram.com/zen__pet/" target="_blank" rel="noreferrer" aria-label="Zen Pet no Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
