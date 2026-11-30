@@ -238,6 +238,9 @@ header.menu-open .menu-btn span::after{top:0;transform:rotate(-45deg)}
 .review p{margin:0;font-size:15.5px;line-height:1.62;color:var(--ink);flex:1}
 .review footer{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--petrol);padding-top:16px;border-top:1px solid var(--line)}
 .review .avatar{width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--petrol);font-family:var(--display);font-size:16px;display:grid;place-items:center}
+.reviews-note[hidden]{display:none}
+.reviews-note{margin:22px 0 0;font-size:14.5px;color:var(--muted)}
+.reviews-note a{font-weight:700}
 
 /* Instagram band */
 .insta{background:var(--saffron);background-image:var(--grain);border-radius:var(--r-lg);padding:44px 48px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden}
@@ -640,6 +643,7 @@ html{scroll-behavior:auto}
         <footer><span class="avatar" aria-hidden="true">R</span>Rachel Z.</footer>
       </figure>
     </div>
+    <p class="reviews-note" data-reviews-note hidden>Três de 15 reviews de 5 estrelas deixadas no Google, escolhidas ao acaso em cada visita. <a href="https://maps.google.com/?cid=7973377816046213085" target="_blank" rel="noopener">Ver todas no Google Maps</a></p>
   </div>
 </section>
 
@@ -769,6 +773,26 @@ html{scroll-behavior:auto}
     var row=document.querySelector('.day[data-day="'+day+'"]');
     if(row)row.classList.add('today');
   }catch(e){}
+})();
+/* Reviews: three five-star Google reviews picked at random on each visit.
+   The list is copied by hand from the Google Business Profile; to add one,
+   append [name, language, text]. Without JavaScript the three in the HTML stay. */
+(function(){
+  var REVIEWS=[ [ "Christa N.", "en", "Very helpful to me moving from the US with 2 dogs and a cat. Compassionate and detail-oriented" ], [ "Rachel Z.", "en", "A wonderful and competent vet who uses science, experience and intuition ! Fluent english and comfortable with large dogs and does not overtreat with antibiotics." ], [ "Daniela S.", "pt", "Não tenho palavras para descrever o rigor e profissionalismo desta clínica. É o único sítio onde a minha cadela entra extremamente feliz, sempre à procura do Sr. Pedro e da Dra. Estefânia. Já se tornaram família e não confiaria em mais ninguém para tomar conta dos meus filhos de 4 patas. Obrigada por tudo ♥️" ], [ "Vera M.", "pt", "Desde o momento em que entramos, sentimos um carinho, uma empatia e um profissionalismo incríveis. 🤍 Tratam os nossos animais como se fossem deles! O atendimento é humanizado, as instalações são impecáveis e explicam tudo com muita clareza. Recomendo a 100% a quem procura o melhor cuidado para o seu animal ✨" ], [ "Tiago D.", "pt", "Simpatia dos colaboradores. O amor que demonstram pelos animais, super carinhosos com eles. O serviço é espetacular. Nota-se amor pelo que fazem." ], [ "Joana R.", "pt", "Clínica com pessoal de excelência. Tratam os nossos animais como se fossem nos nossos filhos e realmente são. Muito cuidadosos, atenciosos, profissionais, prestáveis e sempre disponíveis para cooperar e colaborar com o cliente. São as Titias dos meus meninos ;)" ], [ "Daniela M.", "pt", "Excelente serviço, profissionalismo e simpatia! Onde os nossos pequeninos têm sempre o melhor atendimento possivel! ☺️" ], [ "Gilvany G.", "pt", "Gostei muito, meu gatinho Zeno é muito nervoso e difícil de lidar e a médica atendeu com muito carinho e competência, pessoas muito simpáticas 😻" ], [ "Catarina M.", "pt", "Não poderia estar mais grata pelo cuidado e carinho que têm com a Channel. Desde o primeiro momento senti uma enorme dedicação, profissionalismo e, acima de tudo, um verdadeiro amor pelos animais. A equipa é sempre muito atenciosa e explica tudo com calma. Dá mesmo uma grande tranquilidade saber que existe um lugar assim. Recomendo de coração! 🐾✨" ], [ "Ruben C.", "pt", "Super atenciosos e com disponibilidade imediata! Um muito obrigado á doutora Estefânia por todas as respostas ás nossas questões e por cuidar tão bem do nosso Faísca com tanta simpatia e carinho! Recomendo a 100%" ], [ "Vitor A.", "pt", "Nível de atenção e cuidado muito acima de média. A minha gata foi castrada na ZenPet e a Doutura enviou-me uma foto por mensagem assim que ela acordou. Extremamente bem cuidada, veio para casa muito bem - enérgica, com fome, bem disposta. Fiz muita pesquisa antes de decidir escolher um vet para os meus gatos, sobretudo para realizar a cirurgia da minha gata, e foi totalmente a decisão certa." ], [ "Diana C.", "pt", "Excelente atendimento e simpatia acima de tudo. Sempre prontos a ajudar. Recomendo de olhos fechados" ], [ "Lola C.", "pt", "O atendimento foi excelente. Eles foram muito gentis, e agradeço por terem sido tão gentis com a Luna." ], [ "Claudia O.", "pt", "A Dra. Estefânia e os outros membros da equipa são todos 5 estrelas. Os meus gatos sempre foram super bem tratados. O Marvin fez esterilização e a recuperação dele foi super rápida e o mesmo dia estava pronto para brincar. A Kiara tem problemas de cristais renais e a Dra encontrou um solução para ela não estar tão restrita na comida. Nem que tenha de conduzir 1h, não troco esta clínica veterinária por nada! 👌🙌 Muito obrigada a todos!" ], [ "Érica M.", "pt", "Super atenciosos e o meu gatinho teve uma boa estadia, uma boa recuperação e não ficou traumatizado." ] ];
+  var sec=document.getElementById('testemunhos');if(!sec)return;
+  var grid=sec.querySelector('.reviews-grid'),note=sec.querySelector('[data-reviews-note]');
+  for(var i=REVIEWS.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=REVIEWS[i];REVIEWS[i]=REVIEWS[k];REVIEWS[k]=t;}
+  var frag=document.createDocumentFragment();
+  REVIEWS.slice(0,3).forEach(function(r){
+    var fig=document.createElement('figure');fig.className='review';fig.style.margin='0';
+    var p=document.createElement('p');p.textContent='\u201C'+r[2]+'\u201D';if(r[1]!=='pt')p.lang=r[1];
+    var f=document.createElement('footer'),av=document.createElement('span');
+    av.className='avatar';av.setAttribute('aria-hidden','true');av.textContent=r[0].charAt(0);
+    f.appendChild(av);f.appendChild(document.createTextNode(r[0]));
+    fig.appendChild(p);fig.appendChild(f);frag.appendChild(fig);
+  });
+  grid.textContent='';grid.appendChild(frag);
+  if(note)note.hidden=false;
 })();
 </script>
 
